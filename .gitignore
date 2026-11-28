@@ -1,0 +1,13 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/*.db
+data/*.tmp
+results/*.txt
+!results/.gitkeep
+.streamlit/secrets.toml
+.DS_Store
+.claude/
