@@ -18,7 +18,7 @@ Taslak hazır: `docs/slides/TurkishQL_Presentation.pdf` (kaynak `docs/slides/sli
 
     python scripts/export_docs.py --price-in <USD/1M> --price-out <USD/1M>
 
-Grup No için: `GROUP_NO="Grup 7" python scripts/export_docs.py` (PowerShell: `$env:GROUP_NO="Grup 7"`).
+Grup No varsayılan olarak "Group 2"; değiştirmek için `GROUP_NO` ortam değişkenini kullanın.
 Gerekiyorsa metni `scripts/export_docs.py` içinde düzenleyin; PDF'i her seferinde yeniden üretin.
 
 1. Başlık, takım, roller özeti

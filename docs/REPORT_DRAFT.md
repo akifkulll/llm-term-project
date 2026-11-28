@@ -3,9 +3,9 @@
 > **Draft for the team.** Everything marked ⟨…⟩ must be filled in by the team. Every number must come from your own
 > runs (`results/*.md`). Every reference must be opened and checked before submission (SWE015 Section 7).
 
-**Group No:** ⟨…⟩ · **Team:** SQLinguistics · **Topic:** 6 - Natural-Language Data Analysis (Text-to-SQL)
-**Members (name - student ID):** ⟨…⟩
-**Repository:** ⟨GitHub link⟩ · **Video:** ⟨YouTube unlisted / Drive link⟩
+**Group No:** 2 · **Team:** SQLinguistics · **Topic:** 6 - Natural-Language Data Analysis (Text-to-SQL)
+**Members (name - student ID):** Ata Sesli - ⟨ID⟩; Berke Durdu - ⟨ID⟩; Akif Kul - ⟨ID⟩; Gabriel Kesler - ⟨ID⟩; Mert Can Karataş - ⟨ID⟩; Mahmut Örnek - ⟨ID⟩; Büşra Ceylan - ⟨ID⟩; Aleyna Öner - ⟨ID⟩
+**Repository:** https://github.com/ata-sesli/llm-term-project · **Video:** ⟨YouTube unlisted / Drive link⟩
 
 ---
 
@@ -167,14 +167,14 @@ Must match the shared Excel (R9). Every member owns at least one technical compo
 
 | Member | Student ID | Role | Technical component owned | Report section(s) | Presentation / video part |
 |---|---|---|---|---|---|
-| ⟨…⟩ | ⟨…⟩ | Team lead | Pipeline & correction loop (`pipeline.py`) | ⟨…⟩ | ⟨…⟩ |
-| ⟨…⟩ | ⟨…⟩ | | Schema & value linking (`linking.py`, `catalog.py`, `textutil.py`) | ⟨…⟩ | ⟨…⟩ |
-| ⟨…⟩ | ⟨…⟩ | | Validation & sandbox (`validator.py`, `db.py`) | ⟨…⟩ | ⟨…⟩ |
-| ⟨…⟩ | ⟨…⟩ | | Data generation & test set (`seed.py`, `data/`) | ⟨…⟩ | ⟨…⟩ |
-| ⟨…⟩ | ⟨…⟩ | | Evaluation & baselines (`evaluation/`, `prompts.py`) | ⟨…⟩ | ⟨…⟩ |
-| ⟨…⟩ | ⟨…⟩ | | Streamlit UI & charts (`app.py`, `charts.py`) | ⟨…⟩ | ⟨…⟩ |
-| ⟨…⟩ | ⟨…⟩ | | Model serving & cost/latency study (Ollama vs. API, `llm.py`) | ⟨…⟩ | ⟨…⟩ |
-| ⟨…⟩ | ⟨…⟩ | | Literature review & architecture diagram | ⟨…⟩ | ⟨…⟩ |
+| Ata Sesli | ⟨ID⟩ | Team Leader / Project Manager | Pipeline & correction loop (pipeline.py), integration | Title page, 1 Problem and Scope, 8 Team and Roles | Slides 1-2, 9 · video 0:00-0:15 |
+| Berke Durdu | ⟨ID⟩ | Backend Developer | SQL validation & read-only sandbox (validator.py, db.py, api.py) | 4 Technical Architecture | Slide 5 · video 0:30-0:50 |
+| Akif Kul | ⟨ID⟩ | Data Engineer | Synthetic database, schema catalog, test set (seed.py, catalog.py, data/) | 5 Implementation (data, test set) | Slide 10 · AI usage |
+| Gabriel Kesler | ⟨ID⟩ | Model / Retrieval Engineer | Schema/value linking & few-shot retrieval (linking.py, textutil.py, prompts.py) | 3 Alternative Methods | Slide 4 |
+| Mert Can Karataş | ⟨ID⟩ | DevOps / Deployment | Model serving & deployment (llm.py, config, Ollama, Docker), cost study (gain.py) | 6 Gain and Value | Slide 8 · video 1:40-2:00 |
+| Mahmut Örnek | ⟨ID⟩ | Evaluation & Testing | Evaluation harness, baselines, unit tests (evaluation/, tests/) | 5 Results, 7 Limitations | Slide 7 |
+| Büşra Ceylan | ⟨ID⟩ | Frontend / UI Developer | Streamlit UI & charts (app.py, charts.py) | 4 UI part + demo screenshots | Slide 6 live demo · video 0:50-1:40 (recording) |
+| Aleyna Öner | ⟨ID⟩ | Research & Literature | Few-shot example bank & business glossary (data/examples.jsonl, GLOSSARY), diagram/slide export | 2 Literature Review, 9 References and AI Usage | Slide 3 · video 0:15-0:30 |
 
 ## 9. References and AI Usage Statement
 

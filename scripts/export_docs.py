@@ -156,7 +156,7 @@ def build_slides(run: dict, gain: dict, team: list[dict], diagram: str = "") -> 
     gp = S["by_difficulty"].get("turkishql", {})
     recs = {(r["method"], r["id"]): r for r in run["records"]}
     fail = recs.get(("turkishql", "q53"))
-    group = os.environ.get("GROUP_NO", "⟨Group No⟩")
+    group = os.environ.get("GROUP_NO", "Group 2")
     repo = os.environ.get("REPO_URL", "github.com/ata-sesli/llm-term-project")
 
     members = ", ".join(e(m.get("name", "")) for m in team) or "⟨team members⟩"
@@ -268,7 +268,7 @@ run <code>{e(meta['run_id'])}</code>. EX strict: result set identical to the gol
 <div><b>0</b><span>write operations reaching the database<br>(validator + authorizer)</span></div></div>
 <table class="calc"><thead><tr><th>Item</th><th>Calculation</th><th>Value</th></tr></thead><tbody>{api}{manual}</tbody></table></section>""",
         # 9 team
-        f"""<section><h2>Team and roles</h2>{table(["Member", "Role", "Technical component owned", "Presentation / video"], team_rows)}
+        f"""<section><h2>Team and roles</h2>{table(["Member", "Role", "Technical component owned", "Presentation / video"], team_rows, "teamt")}
 <p class="note">Every member owns a technical component; the table matches the shared Excel exactly.</p></section>""",
         # 10 AI usage
         """<section><h2>AI usage</h2>
@@ -351,6 +351,7 @@ li small { color:var(--muted); font-size:15px; }
 .kpis div { background:var(--soft); border-radius:8px; padding:20px; }
 .kpis b { display:block; font-size:40px; color:var(--accent); letter-spacing:-1px; }
 .kpis span { font-size:15px; color:var(--muted); line-height:1.4; }
+.teamt td { font-size:14.5px; padding:7px 8px; } .teamt td:first-child { font-weight:600; white-space:nowrap; }
 .calc td:last-child { width:22%; } .ai td { font-size:15.5px; padding:8px 10px; }
 .ai td:first-child { font-weight:600; white-space:nowrap; }
 """
