@@ -84,7 +84,7 @@ python scripts/export_docs.py      # needs Edge or Chrome; fetches mermaid from 
 ```
 
 Renders the architecture diagram to `docs/assets/architecture.{svg,png}` and builds the slides
-(`docs/slides/slides.html` → `docs/slides/TurkishQL_Sunum.pdf`) with numbers from the latest evaluation run and
+(`docs/slides/slides.html` → `docs/slides/TurkishQL_Presentation.pdf`) with numbers from the latest evaluation run and
 team rows from `docs/team.csv`.
 
 ## Tests

@@ -12,7 +12,7 @@
 
 ## Sunum slaytları (hepsi zorunlu)
 
-Taslak hazır: `docs/slides/TurkishQL_Sunum.pdf` (kaynak `docs/slides/slides.html`). Sayılar değerlendirme
+Taslak hazır: `docs/slides/TurkishQL_Presentation.pdf` (kaynak `docs/slides/slides.html`). Sayılar değerlendirme
 çıktısından okunur. Kendi değerlendirmenizi çalıştırdıktan sonra `docs/team.csv` dosyasını doldurun
 (Excel'deki ile aynı) ve şunu çalıştırın:
 
