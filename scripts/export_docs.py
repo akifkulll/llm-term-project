@@ -268,7 +268,6 @@ def build_slides(run: dict, gain: dict, team: list[dict], diagram: str = "") -> 
         # 10 AI usage
         """<section><h2>Yapay zekâ kullanımı</h2>
 <table class="ai"><thead><tr><th>Araç</th><th>Ne için</th><th>Nasıl kontrol edildi</th></tr></thead><tbody>
-<tr><td>Claude Code</td><td>Eski projenin incelenmesi ve eksik listesi</td><td>Takım eski kodla karşılaştırdı</td></tr>
 <tr><td>Claude Code</td><td>TurkishQL kodunun ilk sürümü, birim testleri, Streamlit arayüzü</td><td>Satır satır okundu, birim testler, elle demo soruları</td></tr>
 <tr><td>Claude Code</td><td>Sentetik veri, 60 soruluk test seti, 24 few-shot örneği</td><td>Her altın SQL çalıştırılıp sonucu elle kontrol edildi</td></tr>
 <tr><td>Claude Code</td><td>README, mimari, rapor ve sunum taslakları, aday kaynak listesi</td><td>Her kaynak açılıp doğrulandı, metin takımca yeniden yazıldı</td></tr>
