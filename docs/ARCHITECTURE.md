@@ -4,7 +4,9 @@
 
 ```mermaid
 flowchart TD
-    U([User - business owner / analyst]) -->|Turkish question| UI[Streamlit UI<br/>app.py]
+    subgraph Client["User side (browser)"]
+        U([User - business owner / analyst]) -->|Turkish question| UI[Streamlit UI<br/>app.py]
+    end
     UI --> P[Pipeline<br/>turkishql/pipeline.py]
 
     subgraph Local["Runs locally (laptop or Docker container)"]
@@ -27,12 +29,12 @@ flowchart TD
     S -.-> M
     S --> UI
     UI -->|question, SQL, result table, chart, trace| U
+    RES -.->|Evaluation tab| UI
 
     subgraph Offline["Offline evaluation"]
         T[data/test_set.jsonl<br/>60 questions + gold SQL] --> R[evaluation/run.py]
         R --> P
         R --> RES[(results/*.json, *.md)]
-        RES --> UI
     end
 ```
 

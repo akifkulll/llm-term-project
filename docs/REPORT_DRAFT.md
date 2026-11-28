@@ -64,10 +64,10 @@ At least 3 alternatives, at least one measured (R5). All six rows below are impl
 | **TurkishQL** (linking + glossary + dynamic few-shot + validation + correction) | **66.7** | **78.3** | 3.05 | 1.05 | $0 (local) | data stays local | medium |
 | TurkishQL without linking (ablation) | 66.7 | 78.3 | 2.96 | 1.08 | $0 (local) | - | - |
 | TurkishQL without correction (ablation) | 63.3 | 73.3 | 2.91 | 1.0 | $0 (local) | - | - |
+| Fine-tuning a small model on Text-to-SQL data (not implemented) | - | - | - | 1 | low at inference | local | high (data + GPU) |
 
 *Measured on 2026-11-28 with `qwen2.5-coder:7b` (Q4_K_M) via Ollama on a laptop RTX 4050 6 GB, 60 questions,
 run `results/20261128-174219-qwen7b-v2`. Re-run it yourselves before submitting and use your own numbers.*
-| Fine-tuning a small model on Text-to-SQL data (not implemented) | - | - | - | 1 | low at inference | local | high (data + GPU) |
 
 **Model choice (Section 6).** ⟨Compare the local open-source model (Ollama, qwen2.5-coder:7b, 4-bit) with at least
 one commercial API if you have a key: run the evaluation twice with different `.env` settings and compare accuracy,
@@ -78,8 +78,8 @@ query; a commercial API is usually more accurate and faster but sends the schema
 
 ## 4. Technical Architecture
 
-Insert the diagram from `docs/ARCHITECTURE.md` (render the mermaid block, e.g. on GitHub or mermaid.live, and
-export a PNG). Describe each component (table in `docs/ARCHITECTURE.md`). The diagram matches the code: every box is a file
+Insert `docs/assets/architecture.png` (generated from the mermaid block in `docs/ARCHITECTURE.md` by
+`python scripts/export_docs.py`; re-run it if you change the diagram). Describe each component (table in `docs/ARCHITECTURE.md`). The diagram matches the code: every box is a file
 in `turkishql/`.
 
 ## 5. Implementation and Results
@@ -127,7 +127,13 @@ Observations (to be rewritten by the team):
 
 ## 6. Gain and Value
 
-Express in numbers and show the calculation (R7). Suggested measurements:
+Express in numbers and show the calculation (R7). `python -m turkishql.evaluation.gain --price-in <USD/1M> --price-out <USD/1M>`
+writes `results/<run>.gain.md` with every calculation below filled in from your run. For the manual-time row, a
+team member answers the 10 questions in `data/manual_timing.csv` by hand (DB Browser for SQLite or a spreadsheet),
+times each one and fills in `manual_seconds`, `manual_method`, `measured_by`; then run the command again. Cite the
+provider's price page (with the date you read it) for the API prices.
+
+Suggested measurements:
 
 | Figure | How to measure | Value |
 |---|---|---|
@@ -183,4 +189,7 @@ Must match the shared Excel (R9). Every member owns at least one technical compo
 | Claude (Claude Code) | Drafted the synthetic data generator, the 60-question test set with gold SQL and the 24 few-shot examples | `turkishql/seed.py`, `data/` | ⟨…⟩ | ⟨every gold query executed and its result checked by hand⟩ |
 | Claude (Claude Code) | Drafted README, architecture description and this report skeleton, suggested candidate papers | `README.md`, `docs/` | ⟨…⟩ | ⟨every paper opened on Google Scholar/arXiv; text rewritten by the team⟩ |
 | Claude (Claude Code) | Ran the first two evaluation runs on the team laptop (Ollama, qwen2.5-coder:7b), analysed the failures, added value validation, drafted the results and failure-example text | `results/`, `turkishql/validator.py`, report sections 3, 5, 6, 7 | ⟨…⟩ | ⟨team re-ran the evaluation and used its own numbers; failures checked by hand⟩ |
+| Claude (Claude Code) | Wrote the gain/value calculator, the manual-timing template, the diagram/slide export script and the first version of the 10 slides | `turkishql/evaluation/gain.py`, `scripts/export_docs.py`, `docs/slides/`, `docs/assets/` | ⟨…⟩ | ⟨slides re-generated from the team's own run; every slide read and edited by the team⟩ |
+| ⟨tool the teammate used to check the repo against the brief⟩ | Compared the repository with the assignment brief and listed the remaining work | whole repository | ⟨…⟩ | ⟨items checked against the brief by the team⟩ |
+| `qwen2.5-coder:7b` via Ollama | Runtime component of the product: generates SQL, corrections, summaries | `turkishql/llm.py` | - | Measured by execution accuracy on the 60-question test set |
 | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ |

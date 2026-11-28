@@ -68,6 +68,25 @@ Metrics: **EX strict** (result set equal to the gold result; column order free, 
 orders), **EX relaxed** (extra columns allowed), executable %, average repairs, p50/p95 latency, LLM calls, tokens
 and cost per question.
 
+Gain and value (cost per query, monthly cost, manual vs. TurkishQL answer time), with the calculation written out:
+
+```bash
+python -m turkishql.evaluation.gain --price-in 0.15 --price-out 0.60 --per-day 20   # prices: USD per 1M tokens
+```
+
+It reads the latest run and `data/manual_timing.csv` (manual answer times measured by the team) and writes
+`results/<run>.gain.md`.
+
+## Report and presentation assets
+
+```bash
+python scripts/export_docs.py      # needs Edge or Chrome; fetches mermaid from jsDelivr once
+```
+
+Renders the architecture diagram to `docs/assets/architecture.{svg,png}` and builds the slides
+(`docs/slides/slides.html` → `docs/slides/TurkishQL_Sunum.pdf`) with numbers from the latest evaluation run and
+team rows from `docs/team.csv`.
+
 ## Tests
 
 ```bash
@@ -103,9 +122,10 @@ turkishql/
   pipeline.py               TurkishQL pipeline, baselines, ablations, correction loop
   charts.py                 rule-based chart selection
   api.py                    optional FastAPI (`uvicorn turkishql.api:app`)
-  evaluation/               metrics + evaluation runner
+  evaluation/               metrics, evaluation runner, gain/value calculator
+scripts/export_docs.py      diagram PNG/SVG and slide PDF export
 data/                       test set, few-shot examples (database is generated here)
-docs/                       architecture, report draft, presentation & video plan
+docs/                       architecture (+ assets/), report draft, slides/, presentation & video plan, team.csv
 tests/                      unit tests
 ```
 

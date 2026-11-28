@@ -12,6 +12,15 @@
 
 ## Sunum slaytları (hepsi zorunlu)
 
+Taslak hazır: `docs/slides/TurkishQL_Sunum.pdf` (kaynak `docs/slides/slides.html`). Sayılar değerlendirme
+çıktısından okunur. Kendi değerlendirmenizi çalıştırdıktan sonra `docs/team.csv` dosyasını doldurun
+(Excel'deki ile aynı) ve şunu çalıştırın:
+
+    python scripts/export_docs.py --price-in <USD/1M> --price-out <USD/1M>
+
+Grup No için: `GROUP_NO="Grup 7" python scripts/export_docs.py` (PowerShell: `$env:GROUP_NO="Grup 7"`).
+Gerekiyorsa metni `scripts/export_docs.py` içinde düzenleyin; PDF'i her seferinde yeniden üretin.
+
 1. Başlık, takım, roller özeti
 2. Problem ve hedef kullanıcı
 3. Literatür (≥5 kaynak, her biri 1 satır)

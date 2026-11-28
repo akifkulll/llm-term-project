@@ -11,3 +11,7 @@ results/*.txt
 .streamlit/secrets.toml
 .DS_Store
 .claude/
+
+# assignment brief and exported office files
+*.docx
+*.pptx

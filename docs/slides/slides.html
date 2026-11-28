@@ -1,0 +1,150 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>TurkishQL – Sunum</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+:root { --ink:#16232e; --muted:#5b6b78; --accent:#0f6e6e; --accent2:#d9822b; --line:#d9e1e7; --soft:#f2f6f8; }
+* { box-sizing: border-box; }
+html, body { margin:0; background:#fff; color:var(--ink); font-family: "Segoe UI", Arial, sans-serif; }
+section { width:1280px; height:720px; padding:56px 72px 48px; position:relative; overflow:hidden;
+  page-break-after: always; break-after: page; }
+section::after { content: "TurkishQL · SQLinguistics   " attr(data-n) " / 10"; position:absolute; right:72px; bottom:22px;
+  font-size:13px; color:var(--muted); white-space:pre; }
+section::before { content:""; position:absolute; left:0; top:0; width:8px; height:100%; background:var(--accent); }
+h1 { font-size:96px; margin:0; letter-spacing:-2px; color:var(--accent); }
+h2 { font-size:38px; margin:0 0 26px; letter-spacing:-.5px; }
+h3 { font-size:19px; margin:18px 0 8px; color:var(--accent); text-transform:uppercase; letter-spacing:.6px; }
+p, li { font-size:19px; line-height:1.45; }
+ul, ol { margin:0; padding-left:22px; } li { margin:4px 0; }
+code, pre { font-family: Consolas, "Cascadia Mono", monospace; }
+code { background:var(--soft); padding:1px 5px; border-radius:4px; font-size:.92em; }
+.cols { display:grid; grid-template-columns: 1fr 1fr; gap:48px; }
+.cols.wide { grid-template-columns: 1.25fr 1fr; gap:36px; }
+table { border-collapse:collapse; width:100%; font-size:17px; }
+th { text-align:left; font-size:13px; text-transform:uppercase; letter-spacing:.5px; color:var(--muted);
+  border-bottom:2px solid var(--ink); padding:8px 10px; }
+td { border-bottom:1px solid var(--line); padding:9px 10px; vertical-align:middle; }
+.kv thead { display:none; } .kv td:first-child { color:var(--muted); width:34%; }
+.bar { position:relative; height:24px; background:var(--soft); border-radius:4px; min-width:170px; }
+.bar span { position:absolute; left:0; top:0; bottom:0; background:#9fb7c4; border-radius:4px; }
+.bar span.best { background:var(--accent); }
+.bar b { position:absolute; left:8px; top:2px; font-size:15px; color:#fff; text-shadow:0 0 3px rgba(0,0,0,.35); }
+.alt td:first-child { font-weight:600; }
+.note { font-size:14px; color:var(--muted); margin-top:16px; }
+.title { display:flex; flex-direction:column; justify-content:center; padding-left:110px; }
+.title .kicker { font-size:18px; color:var(--muted); text-transform:uppercase; letter-spacing:1.5px; }
+.title .sub { font-size:30px; margin:6px 0 40px; }
+.title .team { font-size:24px; } .title .members { font-size:18px; color:var(--muted); margin-top:8px; max-width:1000px; }
+.title .repo { position:absolute; bottom:56px; left:110px; font-size:16px; color:var(--accent); }
+.lit td:first-child { font-weight:600; width:40%; } .lit td { font-size:18px; padding:11px 10px; }
+.flow { position:relative; display:flex; flex-direction:column; gap:7px; padding-right:190px; }
+.flow .st { position:relative; background:var(--soft); border-left:4px solid var(--accent); border-radius:4px;
+  padding:6px 12px; font-size:17px; font-weight:600; }
+.flow .st small { display:block; font-weight:400; font-size:13px; color:var(--muted); }
+.flow .st:not(:last-of-type)::after { content:"▼"; position:absolute; left:18px; bottom:-12px; font-size:10px;
+  color:var(--accent); z-index:1; }
+.flow .st.user { border-left-color:var(--ink); background:#e6ecef; }
+.flow .st.llm { border-left-color:var(--accent2); background:#fbeee0; }
+.flow .loop { position:absolute; right:0; top:236px; width:176px; height:170px; border:2px dashed var(--accent2);
+  border-left:none; border-radius:0 10px 10px 0; padding:40px 10px 0 16px; font-size:15px; font-weight:600;
+  color:var(--accent2); }
+.flow .loop small { display:block; font-weight:400; font-size:12.5px; color:var(--muted); }
+.diagram { height:590px; display:flex; align-items:flex-start; justify-content:center; }
+.diagram svg { max-height:590px; max-width:100%; height:auto; width:auto; }
+.arch h3:first-child { margin-top:0; }
+.tag { display:inline-block; font-size:13px; background:var(--soft); color:var(--accent); padding:2px 8px;
+  border-radius:10px; margin-left:6px; vertical-align:middle; }
+.tag.hard { color:#fff; background:var(--accent2); }
+.cmd { margin-top:28px; font-size:20px; }
+.fail { background:var(--soft); border-left:4px solid var(--accent2); padding:14px 18px; border-radius:4px; }
+.fail .q { font-size:19px; font-weight:600; margin-bottom:8px; }
+.fail pre { font-size:12.5px; white-space:pre-wrap; background:#fff; padding:10px; border-radius:4px; margin:8px 0;
+  max-height:230px; overflow:hidden; }
+.fail p { font-size:16px; margin:6px 0 0; }
+.kpis { display:grid; grid-template-columns:repeat(4, 1fr); gap:20px; margin-bottom:34px; }
+.kpis div { background:var(--soft); border-radius:8px; padding:20px; }
+.kpis b { display:block; font-size:40px; color:var(--accent); letter-spacing:-1px; }
+.kpis span { font-size:15px; color:var(--muted); line-height:1.4; }
+.calc td:last-child { width:22%; } .ai td { font-size:15.5px; padding:8px 10px; }
+.ai td:first-child { font-weight:600; white-space:nowrap; }
+</style></head><body><section data-n="1" class="title"><div class="kicker">SWE015 · Final Projesi · Konu 6 – Text-to-SQL</div>
+<h1>TurkishQL</h1><p class="sub">Türkçe sorulardan doğrulanmış, güvenli SQL'e</p>
+<div class="team"><b>SQLinguistics</b> · ⟨Grup No⟩</div><div class="members">⟨takım üyeleri⟩</div>
+<div class="repo">github.com/ata-sesli/llm-term-project</div></section>
+<section data-n="2"><h2>Problem ve hedef kullanıcı</h2><div class="cols"><div>
+<h3>Kullanıcı</h3><p>Çok şubeli bir kafe/perakende zincirinin sahibi veya müdürü. Satış verisi veritabanında, ama SQL bilmiyor.
+“Geçen ay hangi şube daha kârlıydı?” sorusu için analist bekliyor ya da Excel'e döküp pivot yapıyor.</p>
+<h3>Hedef</h3><ul><li>Türkçe soru → çalışan, salt-okunur SQL → tablo + grafik</li>
+<li>Veritabanına hiçbir yazma işlemi ulaşmamalı</li><li>Tüm baseline'lardan yüksek execution accuracy</li></ul></div>
+<div><h3>Türkçe neden zor?</h3><ul>
+<li>Eklemeli yapı: <i>şubelerimizdeki</i>, <i>kartıyla</i></li>
+<li>I/ı – İ/i: SQLite <code>LOWER('İSTANBUL')</code> yanlış</li>
+<li>Türkçe karaktersiz yazım: <i>nilufer subesi</i></li>
+<li>Türkçe değerler ↔ İngilizce şema adları</li>
+<li>İş terimleri: <i>ciro, kâr, sepet ortalaması</i></li>
+<li>Göreli tarihler: <i>geçen ay, son 30 gün</i></li></ul></div></div></section>
+<section data-n="3"><h2>Literatür</h2><table class="lit"><tbody>
+<tr><td>Spider – Yu vd., EMNLP 2018</td><td>Çapraz-alan Text-to-SQL görevi ve execution tabanlı değerlendirme</td></tr>
+<tr><td>BIRD – Li vd., NeurIPS 2023</td><td>Kirli değerler ve dış bilgi → değer bağlama + iş sözlüğü</td></tr>
+<tr><td>RAT-SQL – Wang vd., ACL 2020</td><td>Açık şema bağlama adımı</td></tr>
+<tr><td>DIN-SQL – Pourreza &amp; Rafiei, NeurIPS 2023</td><td>Ayrıştırılmış prompt + öz-düzeltme → düzeltme döngümüz</td></tr>
+<tr><td>DAIL-SQL – Gao vd., PVLDB 2024</td><td>Prompt temsili ve örnek seçimi → dinamik few-shot</td></tr>
+<tr><td>CHESS – Talaei vd., 2024</td><td>Değer erişimi + şema budama hattı, tasarımımıza en yakın</td></tr>
+<tr><td>Qwen2.5-Coder – Hui vd., 2024</td><td>Yerelde çalıştırdığımız açık kaynak model</td></tr>
+</tbody></table></section>
+<section data-n="4"><h2>Alternatif yöntemler — hepsi ölçüldü</h2>
+<table class="alt"><thead><tr><th>Yöntem</th><th>EX strict %</th><th>EX relaxed %</th><th>Çalışır %</th><th>p50 süre</th><th>LLM çağrısı/soru</th></tr></thead><tbody><tr><td>Zero-shot</td><td><div class="bar"><span style="width:26.7%" class=""></span><b>26.7</b></div></td><td>31.7</td><td>67</td><td>2.2 s</td><td>1.00</td></tr><tr><td>İngilizceye çevir + few-shot</td><td><div class="bar"><span style="width:31.7%" class=""></span><b>31.7</b></div></td><td>41.7</td><td>68</td><td>2.7 s</td><td>2.00</td></tr><tr><td>Statik few-shot (eski sistem)</td><td><div class="bar"><span style="width:41.7%" class=""></span><b>41.7</b></div></td><td>53.3</td><td>82</td><td>2.2 s</td><td>1.00</td></tr><tr><td>TurkishQL − düzeltme (ablation)</td><td><div class="bar"><span style="width:63.3%" class=""></span><b>63.3</b></div></td><td>73.3</td><td>95</td><td>2.9 s</td><td>1.00</td></tr><tr><td>TurkishQL − linking (ablation)</td><td><div class="bar"><span style="width:66.7%" class="best"></span><b>66.7</b></div></td><td>78.3</td><td>100</td><td>3.0 s</td><td>1.08</td></tr><tr><td>TurkishQL</td><td><div class="bar"><span style="width:66.7%" class="best"></span><b>66.7</b></div></td><td>78.3</td><td>100</td><td>3.0 s</td><td>1.05</td></tr></tbody></table>
+<p class="note">Aynı model (qwen2.5-coder:7b), aynı 60 soru, aynı güvenlik kontrolleri ·
+çalıştırma <code>20261128-174219-qwen7b-v2</code>. EX strict: sonuç kümesi altın SQL ile birebir aynı; relaxed: fazladan kolona izin.</p></section>
+<section data-n="5" class="arch"><h2>Teknik mimari</h2><div class="cols wide"><div><div class="flow">
+<div class="st user">Türkçe soru<small>Streamlit · app.py</small></div>
+<div class="st">1 · Şema &amp; değer bağlama<small>eş anlamlılar · bulanık değer eşleme · iş sözlüğü · FK join yolu</small></div>
+<div class="st">2 · Dinamik few-shot<small>24 örnekten en benzer 4'ü</small></div>
+<div class="st">3 · Prompt<small>budanmış şema · değer ipuçları · tarih aralıkları</small></div>
+<div class="st llm">4 · SQL üretimi — LLM<small>OpenAI-uyumlu HTTP → Ollama (yerel)</small></div>
+<div class="st">5 · Statik doğrulama<small>sqlglot AST · tablo beyaz listesi · değer doğrulama</small></div>
+<div class="st">6 · Salt-okunur çalıştırma<small>SQLite mode=ro · authorizer · 5 s · 1000 satır</small></div>
+<div class="st user">Tablo · grafik · özet<small>charts.py · isteğe bağlı LLM özeti</small></div>
+<div class="loop">7 · Otomatik düzeltme<small>hata / boş sonuç LLM'e geri verilir (en fazla 2)</small></div>
+</div><p class="note">Tam diyagram: docs/assets/architecture.png (raporda).</p></div><div>
+<h3>Model</h3><table class="kv"><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>Ad</td><td>qwen2.5-coder:7b</td></tr><tr><td>Sağlayıcı</td><td>Açık kaynak (Qwen), Ollama ile</td></tr><tr><td>Precision</td><td>4-bit (Q4_K_M GGUF)</td></tr><tr><td>Nerede</td><td>Yerel GPU – RTX 4050 6 GB</td></tr><tr><td>Alternatif</td><td>OpenAI-uyumlu herhangi bir API (.env)</td></tr></tbody></table>
+<h3>Güvenlik katmanları</h3><ul><li>sqlglot AST: tek salt-okunur sorgu, tablo beyaz listesi</li>
+<li>Değer doğrulama: literal DB'de var mı?</li><li>SQLite <code>mode=ro</code> + authorizer + zaman aşımı + satır limiti</li></ul>
+</div></div></section>
+<section data-n="6"><h2>Canlı demo</h2><div class="cols"><div><h3>Sorular (yeni girdi)</h3><ol>
+<li>Geçen ay şubelere göre ciro <span class="tag">çubuk grafik</span></li>
+<li>nilufer subesinde gecen ay en cok satilan 3 urun <span class="tag hard">zor: Türkçe karakter yok</span></li>
+<li>Cheescake'in fiyatı kaç lira? <span class="tag hard">yazım hatası</span></li>
+<li>Yöntem karşılaştırma: TurkishQL vs. few-shot</li></ol></div>
+<div><h3>Ekranda gösterilenler</h3><ul><li>Soru → üretilen SQL → sonuç tablosu → grafik</li>
+<li>Pipeline adımları: bağlanan tablolar, değer eşleşmeleri, düzeltme denemeleri</li>
+<li>Süre, token ve maliyet</li><li>Değerlendirme sekmesi: ölçüm sonuçları</li></ul>
+<p class="cmd"><code>streamlit run app.py</code></p></div></div></section>
+<section data-n="7"><h2>Sonuçlar</h2><div class="cols"><div><h3>Zorluğa göre (TurkishQL)</h3>
+<table class=""><thead><tr><th>Zorluk</th><th>n</th><th>EX strict %</th><th>relaxed %</th></tr></thead><tbody><tr><td>Kolay</td><td>15</td><td><div class="bar"><span style="width:80.0%" class=""></span><b>80.0</b></div></td><td>93.3</td></tr><tr><td>Orta</td><td>27</td><td><div class="bar"><span style="width:81.5%" class=""></span><b>81.5</b></div></td><td>88.9</td></tr><tr><td>Zor</td><td>18</td><td><div class="bar"><span style="width:33.3%" class=""></span><b>33.3</b></div></td><td>50.0</td></tr></tbody></table>
+<h3>Ablation</h3><table class=""><thead><tr><th>Varyant</th><th>EX strict %</th><th>Girdi token/soru</th><th>Çalışır %</th></tr></thead><tbody><tr><td>TurkishQL</td><td>66.7</td><td>1380</td><td>100</td></tr><tr><td>TurkishQL − linking (ablation)</td><td>66.7</td><td>1952</td><td>100</td></tr><tr><td>TurkishQL − düzeltme (ablation)</td><td>63.3</td><td>1300</td><td>95</td></tr></tbody></table></div>
+<div><h3>Başarısız örnek</h3><div class="fail"><div class="q">“Her şubede en çok satılan ürün hangisi?”</div><pre>SELECT b.name AS sube, p.name AS urun, SUM(oi.quantity) AS satis_adedi 
+FROM order_items oi 
+JOIN orders o ON o.order_id = oi.order_id 
+JOIN products p ON p.product_id = oi.product_id 
+JOIN branches b ON b.branch_id = o.branch_id 
+WHERE o.status = &#x27;Tamamlandı&#x27; 
+GROUP BY b.name, p.name 
+ORDER BY satis_adedi DESC 
+LIMIT 1</pre><p>Model şube+ürün gruplayıp tek bir <code>LIMIT 1</code> bıraktı; her şube için bir satır yerine tüm zincir için bir satır döndü (doğrusu <code>RANK() OVER (PARTITION BY …)</code>).</p></div></div></div></section>
+<section data-n="8"><h2>Kazanç ve değer</h2><div class="kpis">
+<div><b>+25.0 pp</b><span>doğruluk, eski few-shot sisteme göre<br>
+(66.7 − 41.7)</span></div>
+<div><b>3.0 s</b><span>medyan cevap süresi<br>(p95 9.2 s)</span></div>
+<div><b>$0.00</b><span>yerel modelle sorgu başı maliyet<br>veri makineden çıkmıyor</span></div>
+<div><b>0</b><span>veritabanına ulaşan yazma işlemi<br>(doğrulayıcı + authorizer)</span></div></div>
+<table class="calc"><thead><tr><th>Kalem</th><th>Hesap</th><th>Değer</th></tr></thead><tbody><tr><td>API ile sorgu başı</td><td>token × fiyat</td><td>⟨--price-in / --price-out⟩</td></tr><tr><td>Elle cevaplama vs. TurkishQL</td><td>data/manual_timing.csv</td><td>⟨ölçüm⟩</td></tr></tbody></table></section>
+<section data-n="9"><h2>Takım ve roller</h2><table class=""><thead><tr><th>Üye</th><th>Rol</th><th>Sahip olunan teknik bileşen</th><th>Sunum / video</th></tr></thead><tbody><tr><td>⟨…⟩</td><td>⟨…⟩</td><td>Pipeline & düzeltme döngüsü</td><td>⟨…⟩</td></tr><tr><td>⟨…⟩</td><td>⟨…⟩</td><td>Şema & değer bağlama</td><td>⟨…⟩</td></tr><tr><td>⟨…⟩</td><td>⟨…⟩</td><td>Doğrulama & sandbox</td><td>⟨…⟩</td></tr><tr><td>⟨…⟩</td><td>⟨…⟩</td><td>Veri üretimi & test seti</td><td>⟨…⟩</td></tr><tr><td>⟨…⟩</td><td>⟨…⟩</td><td>Değerlendirme & baseline'lar</td><td>⟨…⟩</td></tr><tr><td>⟨…⟩</td><td>⟨…⟩</td><td>Streamlit UI & grafikler</td><td>⟨…⟩</td></tr><tr><td>⟨…⟩</td><td>⟨…⟩</td><td>Model servisi & maliyet/gecikme</td><td>⟨…⟩</td></tr><tr><td>⟨…⟩</td><td>⟨…⟩</td><td>Literatür & mimari diyagram</td><td>⟨…⟩</td></tr></tbody></table>
+<p class="note">Her üyenin bir teknik bileşeni var; tablo paylaşılan Excel ile birebir aynı.</p></section>
+<section data-n="10"><h2>Yapay zekâ kullanımı</h2>
+<table class="ai"><thead><tr><th>Araç</th><th>Ne için</th><th>Nasıl kontrol edildi</th></tr></thead><tbody>
+<tr><td>Claude Code</td><td>Eski projenin incelenmesi ve eksik listesi</td><td>Takım eski kodla karşılaştırdı</td></tr>
+<tr><td>Claude Code</td><td>TurkishQL kodunun ilk sürümü, birim testleri, Streamlit arayüzü</td><td>Satır satır okundu, birim testler, elle demo soruları</td></tr>
+<tr><td>Claude Code</td><td>Sentetik veri, 60 soruluk test seti, 24 few-shot örneği</td><td>Her altın SQL çalıştırılıp sonucu elle kontrol edildi</td></tr>
+<tr><td>Claude Code</td><td>README, mimari, rapor ve sunum taslakları, aday kaynak listesi</td><td>Her kaynak açılıp doğrulandı, metin takımca yeniden yazıldı</td></tr>
+<tr><td>Claude Code</td><td>İlk değerlendirme çalıştırmaları ve hata analizi</td><td>Takım değerlendirmeyi kendisi yeniden çalıştırdı</td></tr>
+<tr><td>qwen2.5-coder:7b</td><td>Uygulamanın içinde SQL üretimi (ürünün kendisi)</td><td>Execution accuracy ile ölçüldü</td></tr>
+</tbody></table><p class="note">Tam tablo: raporun 9. bölümü. Yapay zekânın ürettiği her şey takımın işi sayılır; her üye her bölümü açıklayabilir.</p></section></body></html>

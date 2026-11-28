@@ -202,3 +202,19 @@ def test_oracle_scores_100_percent():
     run = evaluate(["turkishql", "few_shot"], items, Pipeline(OracleModel()), log=lambda *_: None)
     assert run["summary"]["overall"]["turkishql"]["ex_strict"] == 100.0
     assert run["summary"]["overall"]["few_shot"]["ex_strict"] == 100.0
+
+
+def test_gain_calculation_shows_the_arithmetic():
+    from turkishql.evaluation.gain import compute, to_markdown
+
+    recs = [{"method": "turkishql", "id": f"q{i}", "prompt_tokens": 1000, "completion_tokens": 100,
+             "latency_ms": 2000.0 + i, "cost_usd": 0.0, "ex_strict": i % 2 == 0} for i in range(4)]
+    run = {"meta": {"run_id": "t", "model": "m"}, "records": recs,
+           "summary": {"overall": {"turkishql": {"ex_strict": 70.0}, "few_shot": {"ex_strict": 40.0}}}}
+    manual = [{"id": "q0", "question": "x", "manual_seconds": "120"}]
+    g = compute(run, manual, price_in=1.0, price_out=2.0, per_day=20)
+    assert g["cost_per_query"] == pytest.approx(1000 / 1e6 + 100 * 2 / 1e6)
+    assert g["monthly_cost"] == pytest.approx(g["cost_per_query"] * 600)
+    assert g["speedup"] == pytest.approx(120 / 2.0)
+    md = to_markdown(g)
+    assert "1000 × $1.0/1M + 100 × $2.0/1M" in md and "+30.0 pp" in md
